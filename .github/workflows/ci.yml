@@ -20,17 +20,17 @@ jobs:
           cache: 'npm'
 
       - name: Install dependencies
-        run: npm ci
+        run: make deps
 
       - name: Audit dependencies
-        run: node scripts/audit-dependencies.mjs
+        run: make audit
 
       - name: Lint
-        run: npm run lint
+        run: make lint
 
       # Builds first: the startup tests run against the bundle that ships.
       - name: Build and test
-        run: npm test
+        run: make test
 
       - name: Start the plugin in Chromium
-        run: npm run test:browser
+        run: make test-browser
